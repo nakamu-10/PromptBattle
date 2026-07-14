@@ -1,0 +1,130 @@
+\documentclass[a4paper,11pt,dvipdfmx]{jarticle}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{newtxtext,newtxmath}
+\usepackage{subcaption}
+\usepackage{ulem}
+\usepackage{wrapfig}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[absolute]{textpos}
+
+% --- 余白設定 (PlanterAI.tex準拠) ---
+\setlength{\textwidth}{170mm}
+\setlength{\textheight}{247mm}
+\setlength{\oddsidemargin}{-5.4mm}
+\setlength{\evensidemargin}{-5.4mm}
+\setlength{\topmargin}{-5.4mm}
+\setlength{\headheight}{0mm}
+\setlength{\headsep}{0mm}
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+
+% --- セクション書式設定 ---
+\makeatletter
+\def\section{\@startsection {section}{1}{\z@}{-3.5ex plus -1ex minus -.2ex}{2.3ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\def\subsection{\@startsection {subsection}{2}{\z@}{-3.25ex plus -1ex minus -.2ex}{1.5ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\begin{document}
+\pagestyle{empty}
+\renewcommand{\thefootnote}{(\arabic{footnote})}
+
+% --- タイトル ---
+\vspace*{12pt}
+\begin{center}
+{\fontsize{14pt}{20pt}\selectfont\sffamily\bfseries LLM-as-a-Judgeによる対戦型プロンプト学習支援アプリ}
+\end{center}
+\vspace*{6pt}
+
+% --- 著者 ---
+\begin{center}
+{\fontsize{12pt}{18pt}\selectfont\mcfamily \uline{中村耕介}\footnote[1]{情報理工学域II類先端ロボティクスプログラム3年（なかむら こうすけ）}}
+\end{center}
+\vspace*{3pt}
+
+% --- ページ最下部の線付き脚注（自動生成） --- \footnotetext[1]{情報理工学域II類先端ロボティクスプログラム3年（なかむら こうすけ）} \footnotetext[2]{情報理工学域II類電子情報学プログラム3年（じびき そらと）}
+% --- 概要 ---
+\vspace*{1\baselineskip}
+\noindent
+\begin{minipage}{\textwidth}
+{\fontsize{11pt}{16pt}\selectfont\mcfamily 概要：本提案では、現代社会の喫緊の課題であるAIリテラシーの格差を解消するため、生成AIのポテンシャルを最大化する「プロンプト構築能力」を競技形式で向上させるアプリケーションを提案する。
+LLMの出力を別のLLMが評価するという自動評価手法「LLM-as-a-judge」を実装し、ユーザーのプロンプト能力をスコアという形での客観的に可視化することでプロンプト学習を支援する。}
+\end{minipage}
+\vspace*{0.5\baselineskip}
+
+\fontsize{10.5pt}{15pt}\selectfont
+
+\section{想定するユーザ}
+　本提案は、生成AIを日常的に利用する学生や研究者、および効果的なプロンプト学習方法を模索している初心者を想定している。
+「同一のAIモデルを使用しても、プロンプトの記述次第で出力品質が劇的に変わる」という現状を踏まえ、
+従来のプロンプトエンジニアリングの学習は、「座学」になりがちで、モチベーションを維持して継続するのが非常に困難であると考えた。
+本提案は、自身のプロンプトの工夫が即座にAIの回答として反映され、LLM-as-a-Judgeによって客観的な「スコア」として可視化されます。
+他者や過去の自分と点数を競い合うバトル形式を取り入れることで、自然に試行錯誤を繰り返す、能動的で夢中になれる学習体験へと昇華させる。
+
+
+\section{提案と背景}
+　生成AIの普及に伴い、プロンプトの質がAIの返答の品質を決定づける「プロンプトエンジニアリング」が重要視されている。しかし、AIから最高の成果を引き出す能力は個人のリテラシーや専門知識に強く依存しており、これが新たな格差を生み出していると考えた。
+しかし、プロンプトエンジニアリングの具体的な学習方法はいまだ確立されておらず、従来の方法は座学や模倣に偏りがちで、実践的なスキルの習得には不十分である。
+本提案ではネットリテラシーの枠組みを超えた3つの価値を提示する。
+\\　1つ目は「メタ認知能力の向上」である。適切なプロンプトを作成する過程は、自身の思考を論理的に構造化し、対象を言語化する練習となる。本システムは競技を通じてこの「問いを立てるプロセス」を意識化させる。
+\\　2つ目は「知的資産の継承」である。AI上級者や専門家がAIを利用する際に与えるプロンプトは、その分野の深い知見の現れである。これを対戦ログやスコアランキングとして可視化し、共有財産として共有することで、教育の質の向上に寄与する。
+\\　3つ目は、「評価コストの削減と標準化」である。従来のプロンプト評価は主観に頼らざるを得なかったが、これを自動化することで、教育現場における評価の公平性と数値化を支援する。
+\\　そこで、単なるツール利用を超え、言語化能力を競い合うゲーミフィケーションを導入する。システムが提示する共通のタスクに対し、プレイヤーが制限時間内に最適なプロンプトを構築し、AIによる厳格なジャッジを受けることで、これまで不透明だったAI活用能力を定量評価しプロンプト学習を支援する.
+
+\section{プロトタイプ}
+　本システムのプロトタイプ構成を図\ref{fig:system}に示す。フロントエンドにはPythonのStreamlitを採用し、バックエンドでは、 外部LLMを統合し、解答生成用と評価用のAIを分離して運用することで、システムの柔軟性を確保する。
+　本システムは、評価用AI（LLM-as-a-judge）の客観性と信頼性を担保するかがとても重要である。参考文献に基づき、以下の3つのシステムを実装する。
+
+
+
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=4pt, minimum width=3.2cm, minimum height=1.0cm, align=center, font=\small, thick},
+    pl/.style={box, fill=orange!8},
+    ai/.style={box, fill=blue!8},
+    jd/.style={box, fill=green!8},
+    arr/.style={-{Stealth[length=6pt]}, very thick}
+]
+\node[pl] at (0,0) (userA) {プレイヤーA\\(プロンプト入力)};
+\node[pl] at (0,-1.8) (userB) {プレイヤーB\\(プロンプト入力)};
+\node[ai] at (5.2,-0.9) (llm) {解答生成用AI\\(Gemini Flash等)};
+\node[jd] at (10.6,-0.9) (judge) {評価用AI\\(Judge LLM)};
+\node[box, fill=gray!5, minimum width=3.8cm] at (15.0,-0.9) (result) {能力の可視化\\(BPC・G-Eval補正)};
+
+\draw[arr] (userA.east) -- (llm.west);
+\draw[arr] (userB.east) -- (llm.west);
+\draw[arr] (llm) -- node[above, font=\scriptsize, align=center] {回答生成} (judge);
+\draw[arr] (judge) -- node[above, font=\scriptsize, align=center, text width=3.2cm] {信頼性担保\\アルゴリズム} (result);
+\end{tikzpicture}%
+}
+\caption{システム構成図}
+\label{fig:system}
+\end{figure}
+
+
+
+\subsection{位置バイアスの抑制[1]}
+　LLMによる評価結果は、回答の提示順序に強く依存する「位置バイアス」が確認されている。本システムでは、候補応答の順序を入れ替えて2回評価し、その平均を最終スコアとするBalanced Position Calibration (BPC)を採用することで、物理的な提示順序による不公平性を排除する。
+\subsection{Chain-of-Thought (CoT)による評価手順の明文化[2]}
+　評価用AIに対し、直接スコアリングを行わせるのではなく、詳細な評価手順をCoT形式で自動生成させた上で採点を行うG-Evalフレームワークを採用する。これにより、評価理由の透明性を確保し、人間との整合性が極めて高いスコアリングを実現する。
+\subsection{多角的なパラメータ可視化}
+　単一のスコアではなく、「論理構成力」「正確性」「ユーザ配慮」に加え、必要以上の文を無くす「簡潔性」などを導入する。これらをレーダーチャート化することで、ユーザは自身のスキルの傾向を直感的に把握できる。
+
+\section{アプリケーションと今後の展望}
+\subsection{良プロンプトの継承}
+　対戦で高スコアを記録したプロンプトをランキングとして共有・ライブラリ化する機能を実装する。学生は教授等の専門家のプロンプトを模倣・学習することで、高度な専門知識の引き出し方を効率的に習得できる。
+\subsection{モデル改善と実証計画}
+　将来的に、評価専用に追加学習モデルの導入や、複数のLLMを相互に評価させる分散型評価の導入を検討し、客観的で正当性のある評価フレームワークへと発展させる。Streamlitを用いた簡易プロトタイプを構築し、学内でのユーザーテストを通じて、対戦による学習継続率の向上を実証する。
+
+\begin{thebibliography}{99}
+    \item Wang, P., et al. "A Survey on LLM-as-a-Judge," 2024.
+    \item Liu, Y., et al. "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment," 2023.
+\end{thebibliography}
+\end{document}
